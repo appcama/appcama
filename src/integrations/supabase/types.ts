@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.12 (cd3cf9e)"
+    PostgrestVersion: "12.2.12"
   }
   public: {
     Tables: {
@@ -32,6 +32,7 @@ export type Database = {
           qtd_total_certificado: number | null
           vlr_total_certificado: number | null
         }
+        ComputedFields: never
         Insert: {
           cod_validador: string
           dat_atualizacao?: string | null
@@ -99,6 +100,7 @@ export type Database = {
           id_log: number
           id_usuario: number
         }
+        ComputedFields: never
         Insert: {
           dat_log?: string
           des_acao: string
@@ -135,6 +137,7 @@ export type Database = {
           qtd_total: number
           vlr_total: number
         }
+        ComputedFields: never
         Insert: {
           dat_criacao?: string
           id_certificado: number
@@ -182,6 +185,7 @@ export type Database = {
           id_usuario_criador: number
           vlr_total: number
         }
+        ComputedFields: never
         Insert: {
           cod_coleta: string
           dat_atualizacao?: string | null
@@ -286,6 +290,7 @@ export type Database = {
           vlr_custo: number | null
           vlr_total: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -361,6 +366,7 @@ export type Database = {
           id_indicador: number
           qtd_total: number | null
         }
+        ComputedFields: never
         Insert: {
           id_coleta_residuo: number
           id_coleta_residuo_indicador?: number
@@ -416,6 +422,7 @@ export type Database = {
           num_longitude: number | null
           num_telefone: string | null
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -516,6 +523,7 @@ export type Database = {
           id_usuario_criador: number
           nom_evento: string | null
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -584,6 +592,7 @@ export type Database = {
           id_evento_entidade: number
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_criacao?: string
           id_entidade: number
@@ -630,6 +639,7 @@ export type Database = {
           id_ponto_coleta: number
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_criacao?: string
           id_evento: number
@@ -672,6 +682,7 @@ export type Database = {
           id_usuario_criador: number
           nom_funcionalidade: string | null
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -714,6 +725,7 @@ export type Database = {
           des_grupo_residuo: string | null
           id_grupo_residuo: number
         }
+        ComputedFields: never
         Insert: {
           des_grupo_residuo?: string | null
           id_grupo_residuo?: number
@@ -736,6 +748,7 @@ export type Database = {
           id_usuario_criador: number
           nom_indicador: string | null
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -788,6 +801,7 @@ export type Database = {
           id_unidade_federativa: number | null
           nom_municipio: string
         }
+        ComputedFields: never
         Insert: {
           id_municipio: number
           id_unidade_federativa?: number | null
@@ -811,6 +825,7 @@ export type Database = {
           id_usuario_criador: number
           nom_perfil: string | null
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -846,6 +861,7 @@ export type Database = {
           id_funcionalidade: number
           id_perfil: number
         }
+        ComputedFields: never
         Insert: {
           id_funcionalidade: number
           id_perfil: number
@@ -892,6 +908,7 @@ export type Database = {
           num_latitude: number | null
           num_longitude: number | null
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -975,6 +992,7 @@ export type Database = {
           id_entidade_recicladora: number
           id_ponto_entrega: number
         }
+        ComputedFields: never
         Insert: {
           id_entidade_recicladora: number
           id_ponto_entrega?: number
@@ -1005,6 +1023,7 @@ export type Database = {
           id_usuario_criador: number
           nom_residuo: string
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -1062,6 +1081,7 @@ export type Database = {
           id_usuario_atualizador: number | null
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao?: string
@@ -1090,6 +1110,7 @@ export type Database = {
           id_tabela_preco: number
           vlr_total: number
         }
+        ComputedFields: never
         Insert: {
           id_residuo: number
           id_tabela_preco: number
@@ -1122,6 +1143,7 @@ export type Database = {
           id_territorio: number
           nom_territorio: string
         }
+        ComputedFields: never
         Insert: {
           id_territorio?: number
           nom_territorio: string
@@ -1137,6 +1159,7 @@ export type Database = {
           id_municipio: number
           id_territorio: number
         }
+        ComputedFields: never
         Insert: {
           id_municipio: number
           id_territorio: number
@@ -1160,6 +1183,7 @@ export type Database = {
           id_usuario_atualizador: number | null
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -1197,6 +1221,7 @@ export type Database = {
           id_usuario_atualizador: number | null
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -1247,6 +1272,7 @@ export type Database = {
           id_usuario_atualizador: number | null
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -1279,6 +1305,7 @@ export type Database = {
           id_tipo_residuo: number
           qtd_referencia: number | null
         }
+        ComputedFields: never
         Insert: {
           id_indicador: number
           id_tipo_residuo: number
@@ -1315,6 +1342,7 @@ export type Database = {
           id_usuario_atualizador: number | null
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -1354,6 +1382,7 @@ export type Database = {
           id_unidade_federativa: number
           nom_unidade_federativa: string
         }
+        ComputedFields: never
         Insert: {
           cod_unidade_federativa?: string | null
           id_unidade_federativa: number
@@ -1372,6 +1401,7 @@ export type Database = {
           des_unidade_medida: string | null
           id_unidade_medida: number
         }
+        ComputedFields: never
         Insert: {
           cod_unidade_medida?: string | null
           des_unidade_medida?: string | null
@@ -1399,6 +1429,7 @@ export type Database = {
           id_usuario_atualizador: number | null
           id_usuario_criador: number
         }
+        ComputedFields: never
         Insert: {
           dat_atualizacao?: string | null
           dat_criacao: string
@@ -1470,6 +1501,7 @@ export type Database = {
           token: string
           usado: boolean
         }
+        ComputedFields: never
         Insert: {
           dat_criacao?: string
           data_criacao?: string
@@ -1527,7 +1559,7 @@ export type Database = {
         }[]
       }
       debug_user_data: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cpf_cnpj: string
           entity_id: number
