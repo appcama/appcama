@@ -85,7 +85,7 @@ interface EventoFormProps {
   onBack: () => void;
 }
 
-const MAX_ENTIDADES_PRIVADO = 15;
+const MAX_ENTIDADES_PRIVADO = 50;
 
 export function EventoForm({ evento, onBack }: EventoFormProps) {
   const { user } = useAuth();
