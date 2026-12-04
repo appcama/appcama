@@ -15,6 +15,11 @@ describe("período dos filtros de evento", () => {
 
   test("preserva o dia cadastrado no fuso local", () => {
     const date = parseFilterDate("2025-03-01");
-    deepStrictEqual([date.getFullYear(), date.getMonth(), date.getDate()], [2025, 2, 1]);
+    deepStrictEqual([date!.getFullYear(), date!.getMonth(), date!.getDate()], [2025, 2, 1]);
+  });
+
+  test("aceita data com horário e evento sem término", () => {
+    deepStrictEqual(getEventFilterDates({ dat_inicio: "2025-06-10T00:00:00+00:00", dat_termino: null }),
+      { dataInicial: "2025-06-10", dataFinal: "2025-06-10" });
   });
 });

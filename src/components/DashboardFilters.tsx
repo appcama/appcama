@@ -153,8 +153,8 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
   };
 
   const handleApplyFilters = () => {
-    const inicial = dataInicial || parseFilterDate(getCurrentYearDates().dataInicial);
-    const final = dataFinal || parseFilterDate(getCurrentYearDates().dataFinal);
+    const inicial = dataInicial ?? parseFilterDate(getCurrentYearDates().dataInicial) ?? new Date();
+    const final = dataFinal ?? parseFilterDate(getCurrentYearDates().dataFinal) ?? new Date();
     
     if (!validateDates(inicial, final)) {
       return;

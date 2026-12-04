@@ -1,6 +1,6 @@
 interface EventPeriod {
-  dat_inicio: string;
-  dat_termino: string;
+  dat_inicio?: string | null;
+  dat_termino?: string | null;
 }
 
 export function getCurrentYearDates(today = new Date()) {
@@ -10,13 +10,28 @@ export function getCurrentYearDates(today = new Date()) {
   return { dataInicial: `${year}-01-01`, dataFinal: `${year}-${month}-${day}` };
 }
 
-export function getEventFilterDates(event?: EventPeriod, today = new Date()) {
-  return event
-    ? { dataInicial: event.dat_inicio, dataFinal: event.dat_termino }
-    : getCurrentYearDates(today);
+/** Keeps only a valid YYYY-MM-DD part (event dates may come as timestamps or null). */
+export function normalizeDateString(value?: string | null): string | null {
+  if (!value) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  return match ? `${match[1]}-${match[2]}-${match[3]}` : null;
 }
 
-export function parseFilterDate(value: string): Date {
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day);
+export function getEventFilterDates(event?: EventPeriod, today = new Date()) {
+  const fallback = getCurrentYearDates(today);
+  if (!event) return fallback;
+  const inicio = normalizeDateString(event.dat_inicio);
+  const fim = normalizeDateString(event.dat_termino);
+  return {
+    dataInicial: inicio ?? fim ?? fallback.dataInicial,
+    dataFinal: fim ?? inicio ?? fallback.dataFinal,
+  };
+}
+
+export function parseFilterDate(value: string): Date | undefined {
+  const normalized = normalizeDateString(value);
+  if (!normalized) return undefined;
+  const [year, month, day] = normalized.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return isNaN(date.getTime()) ? undefined : date;
 }
