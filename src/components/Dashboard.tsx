@@ -31,7 +31,6 @@ import { DashboardCharts } from "@/components/DashboardCharts";
 import { DashboardInfographic } from "@/components/DashboardInfographic";
 import { DashboardMap } from "@/components/DashboardMap";
 import { FinancialPrivacyProvider, useFinancialPrivacy } from "@/hooks/useFinancialPrivacy";
-import { formatFinancialValue } from "@/lib/financial-utils";
 import { cn } from "@/lib/utils";
 
 // Configuração das seções visíveis
@@ -427,7 +426,6 @@ function DashboardContent() {
                           <TableRow>
                             <TableHead>Tipo de Resíduo</TableHead>
                             <TableHead className="text-right">Quantidade (kg)</TableHead>
-                            <TableHead className="text-right">Valor Total (R$)</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -440,9 +438,6 @@ function DashboardContent() {
                               </TableCell>
                               <TableCell className="text-right">
                                 {formatNumber((residuo.total_quantidade || 0) * 1000, 2)}
-                              </TableCell>
-                              <TableCell className="text-right">
-                                {formatFinancialValue(residuo.total_valor || 0, showFinancialValues)}
                               </TableCell>
                             </TableRow>
                           ))}

@@ -14,7 +14,6 @@ import { DashboardCharts } from "@/components/DashboardCharts";
 import { DashboardMap } from "@/components/DashboardMap";
 import { DashboardInfographic } from "@/components/DashboardInfographic";
 import { FinancialPrivacyProvider, useFinancialPrivacy } from "@/hooks/useFinancialPrivacy";
-import { formatFinancialValue } from "@/lib/financial-utils";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserEntity } from "@/hooks/useUserEntity";
 
@@ -267,7 +266,7 @@ function MeusNumerosContent() {
               <Card>
                 <CardHeader>
                   <CardTitle>Totais por Tipo de Resíduo</CardTitle>
-                  <CardDescription>Quantidade e valor arrecadado por tipo</CardDescription>
+                  <CardDescription>Quantidade coletada por tipo de material</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {isLoading ? (
@@ -279,7 +278,6 @@ function MeusNumerosContent() {
                           <TableRow>
                             <TableHead>Tipo de Resíduo</TableHead>
                             <TableHead className="text-right">Quantidade (kg)</TableHead>
-                            <TableHead className="text-right">Valor Total (R$)</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -292,9 +290,6 @@ function MeusNumerosContent() {
                                   maximumFractionDigits: 2,
                                 })}
                               </TableCell>
-                              <TableCell className="text-right">
-                                {formatFinancialValue(residuo.total_valor, showFinancialValues)}
-                              </TableCell>
                             </TableRow>
                           ))}
                           <TableRow className="font-bold bg-muted/50">
@@ -306,12 +301,6 @@ function MeusNumerosContent() {
                                   minimumFractionDigits: 2,
                                   maximumFractionDigits: 2,
                                 })}
-                            </TableCell>
-                            <TableCell className="text-right">
-                              {formatFinancialValue(
-                                data.residuosPorTipo.reduce((sum, r) => sum + r.total_valor, 0),
-                                showFinancialValues,
-                              )}
                             </TableCell>
                           </TableRow>
                         </TableBody>
