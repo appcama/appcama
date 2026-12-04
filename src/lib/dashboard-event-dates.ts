@@ -35,3 +35,11 @@ export function parseFilterDate(value: string): Date | undefined {
   const date = new Date(year, month - 1, day);
   return isNaN(date.getTime()) ? undefined : date;
 }
+
+/** Allowed date range (YYYY-MM-DD) when an event is selected; undefined bounds mean free selection. */
+export function getEventDateBounds(event?: EventPeriod): { min?: string; max?: string } {
+  if (!event) return {};
+  const inicio = normalizeDateString(event.dat_inicio);
+  const fim = normalizeDateString(event.dat_termino);
+  return { min: inicio ?? fim ?? undefined, max: fim ?? inicio ?? undefined };
+}

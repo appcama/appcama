@@ -8,7 +8,7 @@ import { ChevronDown, Filter, RotateCcw } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { FinancialPrivacyToggle } from "@/components/FinancialPrivacyToggle";
 import { useEventosVisiveis } from "@/hooks/useEventosVisiveis";
-import { getCurrentYearDates, getEventFilterDates } from "@/lib/dashboard-event-dates";
+import { getCurrentYearDates, getEventFilterDates, getEventDateBounds } from "@/lib/dashboard-event-dates";
 
 interface MyDashboardFilters {
   eventoId?: number;
@@ -49,6 +49,8 @@ export function MeusNumeroFilters({ filters, onFiltersChange, onEventLogoChange 
   const handleApplyFilters = () => {
     onFiltersChange(tempFilters);
   };
+
+  const bounds = getEventDateBounds(eventos.find(e => e.id_evento === tempFilters.eventoId));
 
   const handleEventChange = (value: string) => {
     const eventoId = value === "all" ? undefined : Number(value);
@@ -116,6 +118,8 @@ export function MeusNumeroFilters({ filters, onFiltersChange, onEventLogoChange 
                   type="date"
                   className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                   value={tempFilters.dataInicial}
+                  min={bounds.min}
+                  max={bounds.max ?? tempFilters.dataFinal}
                   onChange={(e) => handleFilterChange("dataInicial", e.target.value)}
                 />
               </div>
@@ -127,6 +131,8 @@ export function MeusNumeroFilters({ filters, onFiltersChange, onEventLogoChange 
                   type="date"
                   className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                   value={tempFilters.dataFinal}
+                  min={bounds.min && bounds.min > tempFilters.dataInicial ? bounds.min : tempFilters.dataInicial}
+                  max={bounds.max}
                   onChange={(e) => handleFilterChange("dataFinal", e.target.value)}
                 />
               </div>

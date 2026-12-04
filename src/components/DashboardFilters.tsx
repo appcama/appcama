@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { DashboardFilters } from "@/hooks/useDashboardData";
 import { FinancialPrivacyToggle } from "@/components/FinancialPrivacyToggle";
 import { useEventosVisiveis } from "@/hooks/useEventosVisiveis";
-import { getCurrentYearDates, getEventFilterDates, parseFilterDate } from "@/lib/dashboard-event-dates";
+import { getCurrentYearDates, getEventFilterDates, parseFilterDate, getEventDateBounds } from "@/lib/dashboard-event-dates";
 
 interface Entidade {
   id_entidade: number;
@@ -108,6 +108,12 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
       onEventLogoChange(selectedEvento?.des_logo_url || null);
     }
   }, [filters.eventoId, eventos, onEventLogoChange]);
+
+  const selectedEventForBounds = eventos.find(e => e.id_evento === filters.eventoId);
+  const bounds = getEventDateBounds(selectedEventForBounds);
+  const minDate = bounds.min ? parseFilterDate(bounds.min) : undefined;
+  const maxDate = bounds.max ? parseFilterDate(bounds.max) : undefined;
+  const isOutsideEvent = (date: Date) => (!!minDate && date < minDate) || (!!maxDate && date > maxDate);
 
   const handleEventChange = (value: string) => {
     const eventoId = value === "all" ? undefined : Number(value);
@@ -297,6 +303,8 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
                   mode="single"
                   selected={dataInicial}
                   onSelect={handleDataInicialChange}
+                  disabled={isOutsideEvent}
+                  defaultMonth={dataInicial ?? minDate}
                   locale={ptBR}
                   initialFocus
                   className="p-3 pointer-events-auto"
@@ -326,7 +334,8 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
                   mode="single"
                   selected={dataFinal}
                   onSelect={handleDataFinalChange}
-                  disabled={(date) => dataInicial ? date < dataInicial : false}
+                  disabled={(date) => isOutsideEvent(date) || (dataInicial ? date < dataInicial : false)}
+                  defaultMonth={dataFinal ?? maxDate}
                   locale={ptBR}
                   initialFocus
                   className="p-3 pointer-events-auto"

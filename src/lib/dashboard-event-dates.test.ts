@@ -23,3 +23,9 @@ describe("período dos filtros de evento", () => {
       { dataInicial: "2025-06-10", dataFinal: "2025-06-10" });
   });
 });
+
+test("limita o intervalo às datas do evento selecionado", async () => {
+  const { getEventDateBounds } = await import("./dashboard-event-dates");
+  deepStrictEqual(getEventDateBounds({ dat_inicio: "2026-03-10", dat_termino: "2026-03-12T00:00:00" }), { min: "2026-03-10", max: "2026-03-12" });
+  deepStrictEqual(getEventDateBounds(undefined), {});
+});
