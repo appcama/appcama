@@ -6,6 +6,8 @@ interface Evento {
   id_evento: number;
   nom_evento: string;
   des_logo_url: string | null;
+  dat_inicio: string;
+  dat_termino: string;
 }
 
 interface UseEventosVisiveisOptions {
@@ -42,6 +44,8 @@ export function useEventosVisiveis(options: UseEventosVisiveisOptions = {}) {
             id_evento, 
             nom_evento, 
             des_logo_url, 
+            dat_inicio,
+            dat_termino,
             des_visibilidade,
             usuario_criador:usuario!id_usuario_criador(id_entidade)
           `)
@@ -88,6 +92,8 @@ export function useEventosVisiveis(options: UseEventosVisiveisOptions = {}) {
           id_evento: e.id_evento,
           nom_evento: e.nom_evento,
           des_logo_url: e.des_logo_url,
+          dat_inicio: e.dat_inicio,
+          dat_termino: e.dat_termino,
         })));
       } catch (error) {
         console.error('Erro ao buscar eventos visíveis:', error);

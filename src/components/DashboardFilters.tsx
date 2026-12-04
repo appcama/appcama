@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { DashboardFilters } from "@/hooks/useDashboardData";
 import { FinancialPrivacyToggle } from "@/components/FinancialPrivacyToggle";
 import { useEventosVisiveis } from "@/hooks/useEventosVisiveis";
+import { getCurrentYearDates, getEventFilterDates, parseFilterDate } from "@/lib/dashboard-event-dates";
 
 interface Entidade {
   id_entidade: number;
@@ -108,16 +109,16 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
     }
   }, [filters.eventoId, eventos, onEventLogoChange]);
 
-  const getCurrentYearDates = () => ({
-    dataInicial: `${new Date().getFullYear()}-01-01`,
-    dataFinal: (() => {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const dd = String(today.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    })(),
-  });
+  const handleEventChange = (value: string) => {
+    const eventoId = value === "all" ? undefined : Number(value);
+    const event = eventos.find(e => e.id_evento === eventoId);
+    if (eventoId !== undefined && !event) return;
+    const dates = getEventFilterDates(event);
+    setDataInicial(parseFilterDate(dates.dataInicial));
+    setDataFinal(parseFilterDate(dates.dataFinal));
+    setDateError("");
+    onFiltersChange({ ...filters, eventoId, ...dates });
+  };
 
 
 
@@ -152,8 +153,8 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
   };
 
   const handleApplyFilters = () => {
-    const inicial = dataInicial || new Date(getCurrentYearDates().dataInicial);
-    const final = dataFinal || new Date(getCurrentYearDates().dataFinal);
+    const inicial = dataInicial || parseFilterDate(getCurrentYearDates().dataInicial);
+    const final = dataFinal || parseFilterDate(getCurrentYearDates().dataFinal);
     
     if (!validateDates(inicial, final)) {
       return;
@@ -169,8 +170,8 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
 
   const handleClearFilters = () => {
     const currentYear = getCurrentYearDates();
-    setDataInicial(new Date(currentYear.dataInicial));
-    setDataFinal(new Date(currentYear.dataFinal));
+    setDataInicial(parseFilterDate(currentYear.dataInicial));
+    setDataFinal(parseFilterDate(currentYear.dataFinal));
     setDateError("");
     
     onFiltersChange({
@@ -259,12 +260,7 @@ export function DashboardFiltersComponent({ filters, onFiltersChange, onEventLog
             <label className="text-sm font-medium">Evento</label>
             <Select
               value={filters.eventoId?.toString() || "all"}
-              onValueChange={(value) =>
-                onFiltersChange({
-                  ...filters,
-                  eventoId: value !== "all" ? parseInt(value) : undefined,
-                })
-              }
+              onValueChange={handleEventChange}
             >
               <SelectTrigger>
                 <SelectValue placeholder="Todos os eventos" />

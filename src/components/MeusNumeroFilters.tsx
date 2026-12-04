@@ -8,6 +8,7 @@ import { ChevronDown, Filter, RotateCcw } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { FinancialPrivacyToggle } from "@/components/FinancialPrivacyToggle";
 import { useEventosVisiveis } from "@/hooks/useEventosVisiveis";
+import { getCurrentYearDates, getEventFilterDates } from "@/lib/dashboard-event-dates";
 
 interface MyDashboardFilters {
   eventoId?: number;
@@ -49,16 +50,14 @@ export function MeusNumeroFilters({ filters, onFiltersChange, onEventLogoChange 
     onFiltersChange(tempFilters);
   };
 
-  const getCurrentYearDates = () => ({
-    dataInicial: `${new Date().getFullYear()}-01-01`,
-    dataFinal: (() => {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const dd = String(today.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    })(),
-  });
+  const handleEventChange = (value: string) => {
+    const eventoId = value === "all" ? undefined : Number(value);
+    const event = eventos.find(e => e.id_evento === eventoId);
+    if (eventoId !== undefined && !event) return;
+    const nextFilters = { ...tempFilters, eventoId, ...getEventFilterDates(event) };
+    setTempFilters(nextFilters);
+    onFiltersChange(nextFilters);
+  };
 
   const handleClearFilters = () => {
     const currentYear = getCurrentYearDates();
@@ -94,7 +93,7 @@ export function MeusNumeroFilters({ filters, onFiltersChange, onEventLogoChange 
                 <Label htmlFor="evento">Evento</Label>
                 <Select
                   value={tempFilters.eventoId?.toString() || "all"}
-                  onValueChange={(value) => handleFilterChange("eventoId", value === "all" ? null : parseInt(value))}
+                  onValueChange={handleEventChange}
                 >
                   <SelectTrigger id="evento">
                     <SelectValue placeholder="Todos os eventos" />
